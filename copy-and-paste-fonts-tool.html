@@ -1,0 +1,1090 @@
+<!-- Font Generator Widget Start -->
+
+<style>
+    :root {
+        /* --- 1️⃣ Global Design Foundation --- */
+        --pfg-bg: #f0f2f5;
+        --pfg-text: #1c1e21;
+        --pfg-card-bg: #ffffff;
+        --pfg-primary: #007bff;
+        --pfg-accent: #00c6ff;
+        --pfg-border: #ddd;
+        --pfg-success: #28a745;
+        
+        /* Shadows */
+        --pfg-shadow-card: 0 4px 12px rgba(0, 0, 0, 0.1);
+        --pfg-shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.08);
+        --pfg-shadow-btn: 0 2px 5px rgba(0, 123, 255, 0.3);
+        --pfg-shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.25);
+        --pfg-shadow-input: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+        /* Map old variables to new system to prevent breaking any inline styles if they exist (though we rely on classes) */
+        --fg-bg: var(--pfg-bg);
+        --fg-text: var(--pfg-text);
+        --fg-primary: var(--pfg-primary);
+    }
+
+    /* --- Base Reset --- */
+    * {
+        box-sizing: border-box;
+    }
+
+    /* --- 2️⃣ Layout Container System --- */
+    #font-generator-tool {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--pfg-bg);
+        color: var(--pfg-text);
+        
+        /* Main Widget Container Specs */
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    /* --- 3️⃣ Typography System --- */
+    .fg-header {
+        text-align: center;
+        margin-bottom: 15px; /* Spacing System */
+    }
+
+    .fg-header h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+        color: var(--pfg-primary);
+        margin: 0 0 10px 0;
+    }
+
+    .fg-intro {
+        font-size: 1rem;
+        line-height: 1.5;
+        opacity: 0.8;
+        max-width: 1050px;
+        margin: 0 auto 25px auto; /* Vertical Rhythm */
+        text-align: center;
+    }
+
+   /* --- 4️⃣ Updated Input Field System --- */
+.fg-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-bottom: 30px;
+    background: transparent;
+    padding: 0;
+    align-items: center;
+}
+
+.fg-input-wrapper {
+    width: 90%; /* Responsive width */
+    max-width: 800px;
+    display: flex;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000; /* High z-index for sticky mode */
+}
+
+/* Sticky Class - will be added via JS */
+.fg-input-wrapper.is-sticky {
+    position: fixed;
+    top: 10px;
+    width: 95%;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.9); /* Glassmorphism effect */
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+#fg-text-input {
+    width: 100%;
+    height: 56px;
+    padding: 16px 20px;
+    font-size: 18px;
+    border: 2px solid var(--pfg-border, #ccc);
+    border-radius: 50px;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: var(--pfg-shadow-input);
+    transition: 0.3s ease;
+    outline: none;
+    /* Fix: Removes the resize arrows (the 'bad' arrows you mentioned) */
+    resize: none; 
+    overflow: hidden; /* Keeps it clean */
+}
+
+#fg-text-input:focus {
+    border-color: var(--pfg-primary, #007bff);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Mobile Friendly Adjustments */
+@media (max-width: 600px) {
+    #fg-text-input {
+        font-size: 16px;
+        height: 50px;
+    }
+    .fg-input-wrapper {
+        width: 95%;
+    }
+}
+
+    /* --- 5️⃣ Slider System --- */
+    .fg-settings-row {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Target: .pfg-slider-container equivalent */
+    .fg-slider-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 24px;
+        border-radius: 30px;
+        border: 1px solid var(--pfg-border);
+        background: #ffffff;
+        width: fit-content;
+        margin-bottom: 0; /* Handled by parent gap */
+    }
+
+    /* Target: #pfg-slider equivalent */
+    #fg-size-slider {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 200px;
+        height: 6px;
+        border-radius: 5px;
+        background: #e9ecef;
+        outline: none;
+        transition: opacity .2s;
+    }
+
+    #fg-size-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--pfg-primary);
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    #fg-size-slider::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+    }
+
+    #fg-size-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--pfg-primary);
+        cursor: pointer;
+        border: none;
+    }
+
+    /* --- Navigation Slide --- */
+    .fg-category-nav {
+        display: flex;
+        gap: 12px;
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+        overflow-x: auto;
+        scrollbar-width: none; /* Clean look */
+    }
+    .fg-category-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .fg-nav-btn {
+        background: var(--pfg-card-bg);
+        border: 1px solid var(--pfg-border);
+        color: var(--pfg-text);
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .fg-nav-btn:hover {
+        border-color: var(--pfg-primary);
+        color: var(--pfg-primary);
+        transform: translateY(-1px);
+    }
+
+    /* --- 6️⃣ Font Card System --- */
+    
+    /* Category Title with Accent Bar */
+    .fg-category-title {
+        font-size: 1.1rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid var(--pfg-border);
+        padding-bottom: 8px;
+        margin: 35px 0 15px 0; /* Vertical Rhythm */
+        color: var(--pfg-text);
+        
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Left Accent Bar */
+    .fg-category-title::before {
+        content: '';
+        display: block;
+        width: 4px;
+        height: 18px;
+        background-color: var(--pfg-primary);
+        border-radius: 2px;
+    }
+
+    /* Grid Layout */
+    .fg-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Single column stack */
+        gap: 15px;
+    }
+
+    /* Card Styling */
+    .fg-card {
+        display: flex; /* Flexbox as requested */
+        justify-content: space-between;
+        align-items: center;
+        
+        background: var(--pfg-card-bg);
+        border: 1px solid var(--pfg-border);
+        border-radius: 12px;
+        padding: 16px 20px;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.25,0.8,0.25,1), box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .fg-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--pfg-primary);
+        box-shadow: var(--pfg-shadow-hover);
+    }
+
+    .fg-card:active {
+        transform: translateY(0);
+    }
+
+    /* Card Content */
+    .fg-content-wrapper {
+        display: flex;
+        flex-direction: column;
+        padding-right: 20px;
+        gap: 0;
+    }
+
+    .fg-font-name {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: #888;
+        margin-bottom: 6px;
+    }
+
+    .fg-preview-text {
+        font-size: 24px; /* Dynamic base, overridden by JS */
+        line-height: 1.4;
+        min-height: 24px;
+        color: var(--pfg-text);
+        word-break: break-word;
+    }
+
+    /* --- 7️⃣ Button System --- */
+    .fg-copy-btn {
+        /* Reset absolute positioning */
+        position: static;
+        transform: none;
+        
+        padding: 8px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 50px;
+        background: var(--pfg-primary);
+        color: white;
+        border: none;
+        cursor: pointer;
+        box-shadow: var(--pfg-shadow-btn);
+        transition: background 0.2s, transform 0.1s;
+        flex-shrink: 0; /* Prevent shrinking */
+    }
+
+    .fg-copy-btn:hover {
+        background-color: var(--pfg-accent);
+        transform: translateY(-1px);
+    }
+
+    .fg-copy-btn:active {
+        transform: translateY(0);
+    }
+    
+    .fg-copy-btn.copied {
+        background-color: var(--pfg-success) !important;
+        pointer-events: none;
+    }
+
+    /* --- Toast Notification --- */
+    #fg-toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #333;
+        color: #fff;
+        padding: 10px 24px;
+        border-radius: 50px;
+        font-weight: 600;
+        box-shadow: var(--pfg-shadow-toast);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s, bottom 0.3s;
+        z-index: 9999;
+    }
+
+    #fg-toast.show {
+        opacity: 1;
+        bottom: 50px;
+    }
+
+    /* --- 1️⃣3️⃣ Responsive Strategy --- */
+    @media (max-width: 600px) {
+        #font-generator-tool {
+            padding: 15px;
+        }
+
+        .fg-header h1 {
+            font-size: 1.6rem;
+        }
+
+        .fg-intro {
+            font-size: 0.95rem;
+        }
+
+        #fg-text-input {
+            padding: 14px 16px;
+            font-size: 16px;
+        }
+
+        /* Slider Mobile */
+        .fg-slider-container {
+            width: 100%;
+            justify-content: space-between;
+        }
+        
+        #fg-size-slider {
+            flex: 1; /* Flexible width */
+            width: auto;
+        }
+
+        /* Card Mobile Changes */
+        .fg-card {
+            flex-direction: column;
+            align-items: stretch; /* Full width align */
+            padding: 15px;
+            gap: 15px;
+        }
+
+        .fg-content-wrapper {
+            padding-right: 0;
+            align-items: center;
+            text-align: center;
+        }
+
+        .fg-copy-btn {
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+        }
+    }
+</style>
+
+<div id="font-generator-tool">
+    <!-- Header & Intro -->
+    <div class="fg-header">
+        <h1>Foontify: Copy and Paste Fonts Generator</h1>
+        <p class="fg-intro">Transform your social media and gaming profiles with over 210+ stylish and unique designs using copy and paste fonts. Here you will find the best aesthetic symbols and fancy English letters for Instagram, TikTok and Facebook absolutely free. Just write your text, copy the font of your choice and paste it anywhere to make your online identity unique.</p>
+    </div>
+
+    <!-- Controls: Structure maintained strictly, CSS does the heavy lifting -->
+    <div class="fg-controls">
+        <div class="fg-input-wrapper">
+            <textarea id="fg-text-input" rows="1" placeholder="Type your name here"></textarea>
+        </div>
+
+        <div class="fg-settings-row">
+            <div class="fg-slider-container">
+                <span>Font Size:</span>
+                <input type="range" id="fg-size-slider" min="12" max="48" value="24">
+                <span id="fg-size-value">24px</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Navigation Slide -->
+    <div class="fg-category-nav" id="fg-nav-container">
+        <!-- Buttons injected via JS -->
+    </div>
+
+    <!-- Font Categories Output -->
+    <div id="fg-output-area">
+        <!-- Categories will be injected here via JS -->
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="fg-toast">Copied to clipboard!</div>
+</div>
+
+<script>
+    window.onscroll = function() {
+    const inputWrapper = document.querySelector('.fg-input-wrapper');
+    const stickyPoint = inputWrapper.offsetTop;
+
+    if (window.pageYOffset > stickyPoint) {
+        inputWrapper.classList.add("is-sticky");
+    } else {
+        inputWrapper.classList.remove("is-sticky");
+    }
+};
+    (function () {
+        // DOM Elements
+        const toolContainer = document.getElementById('font-generator-tool');
+        const textInput = document.getElementById('fg-text-input');
+        const sizeSlider = document.getElementById('fg-size-slider');
+        const sizeValue = document.getElementById('fg-size-value');
+
+        const outputArea = document.getElementById('fg-output-area');
+        const navContainer = document.getElementById('fg-nav-container');
+        const toast = document.getElementById('fg-toast');
+
+        // State
+        let state = {
+            text: "Foontify", // Default text
+            fontSize: 24
+        };
+
+        const fontData = [
+            {
+                category: "Mathematical & scientific",
+                styles: [
+                    { name: "Mathematical Bold", type: "math_bold" },
+                    { name: "Mathematical italic", type: "math_italic" },
+                    { name: "Mathematical Bold Italic", type: "math_bold_italic" },
+                    { name: "Script/Cursive", type: "script" },
+                    { name: "Bold script", type: "bold_script" },
+                    { name: "Sans serif", type: "sans" },
+                    { name: "Sans serif bold", type: "sans_bold" },
+                    { name: "Sans serif italic", type: "sans_italic" },
+                    { name: "Monospace", type: "monospace" },
+                    { name: "Double Struck", type: "double_struck" },
+                    { name: "Gothic", type: "gothic" },
+                    { name: "Bold Gothic", type: "gothic_bold" },
+                    { name: "Wide text", type: "fullwidth" },
+                    { name: "Super Script", type: "superscript" },
+                    { name: "SubScript", type: "subscript" }
+                ]
+            },
+            {
+                category: "Fancy Font",
+                styles: [
+                    { name: "Symbol craze Font", type: "symbols" },
+                    { name: "Asian Style", type: "asian_style" },
+                    { name: "Ethiopian", type: "ethiopian" },
+                    { name: "Squiggle Text", type: "squiggle" },
+                    { name: "Cute Text", type: "cute" },
+                    { name: "Curve Text", type: "curve" }
+                ]
+            },
+            {
+                category: "Cool Fonts",
+                styles: [
+                    { name: "Upside Down", type: "upside_down" },
+                    { name: "Small Capital Font", type: "small_caps" },
+                    { name: "Parenthesized Font", type: "parenthesized" },
+                    { name: "Ripple Font", type: "ripple" }
+                ]
+            },
+            {
+                category: "Bubble & Circle",
+                styles: [
+                    { name: "Bubble Text", type: "circled" },
+                    { name: "Dark Bubble", type: "circled_neg" },
+                    { name: "Square Text", type: "squared" },
+                    { name: "emogi Fonts", type: "emoji_mix" }
+                ]
+            },
+            {
+                category: "Aesthetic Symbol Font",
+                styles: [
+                    { name: "Asian Fusion Font", type: "asian_fusion" },
+                    { name: "Alpha Font", type: "alpha" },
+                    { name: "Liner Font", type: "double_struck" },
+                    { name: "Undertie", type: "underline" },
+                    { name: "Bopomofo Font", type: "bopomofo" },
+                    { name: "Echo Font", type: "fullwidth" }
+                ]
+            },
+            {
+                category: "Fanciful Softcase Fonts",
+                styles: [
+                    { name: "curious Font", type: "greek" },
+                    { name: "inverted Flow Font", type: "upside_down" },
+                    { name: "GlyphMix Font", type: "symbols" },
+                    { name: "Ornate Font", type: "gothic" },
+                    { name: "Still Font", type: "monospace" },
+                    { name: "CoolChars Font", type: "cool_chars" }
+                ]
+            },
+            {
+                category: "Lined Fonts",
+                styles: [
+                    { name: "Underline Text", type: "underline" },
+                    { name: "Double Underline", type: "double_underline" },
+                    { name: "Strikethrough Text", type: "strike" },
+                    { name: "Double Strikethrough", type: "double_strike" },
+                    { name: "Overlain", type: "overline" },
+                    { name: "Tilde Overlay Text", type: "tilde_strike" },
+                    { name: "Solidus Overlay Text", type: "slash_strike" }
+                ]
+            },
+            {
+                category: "Stylized Lettering",
+                styles: [
+                    { name: "Ring Above", type: "ring_above" },
+                    { name: "Zigzag Top", type: "zigzag_top" },
+                    { name: "Hook Above", type: "hook_above" },
+                    { name: "CircumFlex Accent", type: "circumflex" },
+                    { name: "Tild Above", type: "tilde_above" },
+                    { name: "Breve Top", type: "breve" },
+                    { name: "Double Accent", type: "double_accent" },
+                    { name: "Equal Top", type: "equal_top" },
+                    { name: "Dot Top", type: "dot_top" },
+                    { name: "Cross Top Bottom", type: "cross_top_bottom" }
+                ]
+            },
+            {
+                category: "Beautiful Sides Fonts",
+                styles: [
+                    { name: "U Relation", type: "u_relation" },
+                    { name: "Angler", type: "angler" },
+                    { name: "Tibetan", type: "tibetan" },
+                    { name: "Integral", type: "integral" },
+                    { name: "Arrows", type: "arrows" },
+                    { name: "Moon", type: "moon" },
+                    { name: "Light Arc", type: "light_arc" }
+                ]
+            },
+            {
+                category: "Double Fonts",
+                styles: [
+                    { name: "Double Drawing", type: "double_struck" },
+                    { name: "Single Drawing", type: "monospace" },
+                    { name: "Double Angle", type: "math_bold" },
+                    { name: "Shell", type: "parenthesized" },
+                    { name: "Equal", type: "equal_top" },
+                    { name: "Box Drawing", type: "squared" },
+                    { name: "Curly Brackets", type: "curly" },
+                    { name: "Double Wiggly", type: "squiggle" }
+                ]
+            },
+            {
+                category: "Boxed Fonts",
+                styles: [
+                    { name: "Pointing Seagull", type: "pointing_seagull" },
+                    { name: "Tickin", type: "tickin" },
+                    { name: "U Brackets", type: "u_brackets" },
+                    { name: "Three lines", type: "three_lines" },
+                    { name: "Triple Brackets", type: "triple_brackets" },
+                    { name: "Curly", type: "curly" },
+                    { name: "Arc", type: "arc" },
+                    { name: "Lenticular", type: "lenticular" },
+                    { name: "white Corner", type: "white_corner" }
+                ]
+            },
+            {
+                category: "Joined cool symbols",
+                styles: [
+                    { name: "Smash Product", type: "smash_product" },
+                    { name: "Switch", type: "switch" },
+                    { name: "Triple Stars", type: "triple_stars" },
+                    { name: "pointing", type: "pointing_hand" },
+                    { name: "Gun Style", type: "gun_style" }
+                ]
+            },
+            {
+                category: "Left Right Fonts",
+                styles: [
+                    { name: "Hundred Thousand", type: "hundred_thousand" },
+                    { name: "Down Right", type: "down_right" },
+                    { name: "Up Heavy", type: "up_heavy" },
+                    { name: "Heavy Light", type: "heavy_light" },
+                    { name: "Glitched", type: "glitched" },
+                    { name: "Shade", type: "shade" },
+                    { name: "corner", type: "corner" },
+                    { name: "Squiggle Right left", type: "squiggle_rl" },
+                    { name: "Heavy Pointing", type: "heavy_pointing" }
+                ]
+            },
+            {
+                category: "Short fancy Decoration",
+                styles: [
+                    { name: "Radiance", type: "radiance" },
+                    { name: "Quotation", type: "quotation" },
+                    { name: "Star Brush", type: "star_brush" },
+                    { name: "whirl", type: "whirl" },
+                    { name: "Royal", type: "royal" },
+                    { name: "Glamour", type: "glamour" },
+                    { name: "Starlight", type: "starlight" },
+                    { name: "Spark", type: "spark" },
+                    { name: "Starry", type: "starry" }
+                ]
+            },
+            {
+                category: "Long fancy Decoration",
+                styles: [
+                    { name: "Geometric", type: "geometric" },
+                    { name: "Flowers Decorated", type: "flowers_decorated" },
+                    { name: "Bars Decorated", type: "bars_decorated" },
+                    { name: "Starry Elegance", type: "starry_elegance" },
+                    { name: "Glowing", type: "glowing" },
+                    { name: "Dark Stars", type: "dark_stars" },
+                    { name: "Good Night", type: "good_night" },
+                    { name: "Flower charms", type: "flower_charms" },
+                    { name: "Decorated Bold Italic", type: "decorated_bold_italic" },
+                    { name: "Cool Double Struch", type: "cool_double_struck" }
+                ]
+            }
+        ];
+
+        // Character Maps
+        const charMaps = {
+            normal: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789",
+            math_bold: "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗",
+            math_italic: "𝑎𝑏𝑐𝑑𝑒𝑓𝑔ℎ𝑖𝑗𝑘𝑙𝑚𝑛𝑜𝑝𝑞𝑟𝑠𝑡𝑢𝑣𝑤𝑥𝑦𝑧𝐴𝐵𝐶𝐷𝐸𝐹𝐺𝐻𝐼𝐽𝐾𝐿𝑀𝑁𝑂𝑃𝑄𝑅𝑆𝑇𝑈𝑉𝑊𝑋𝑌𝑍0123456789",
+            math_bold_italic: "𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗",
+            script: "𝒶𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿𝓀𝓁𝓂𝓃𝑜𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏𝒜𝐵𝒞𝒟𝐸𝐹𝒢𝐻𝐼𝒥𝒦𝐿𝑀𝒩𝒪𝒫𝒬𝑅𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵0123456789",
+            bold_script: "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗",
+            sans: "𝖺𝖻𝖼𝖽𝖾𝖿𝗀𝗁𝗂𝗃𝗄𝗅𝗆𝗇𝗈𝗉𝗊𝗋𝗌𝗍𝗎𝗏𝗐𝗑𝗒𝗓𝖠𝖡𝖢𝖣𝖤𝖥𝖦𝖧𝖨𝖩𝖪𝖫𝖬𝖭𝖮𝖯𝖰𝖱𝖲𝖳𝖴𝖵𝖶𝖷𝖸𝖹𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗",
+            sans_bold: "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵",
+            sans_italic: "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡0123456789",
+            monospace: "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿",
+            double_struck: "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡",
+            gothic: "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ0123456789",
+            gothic_bold: "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗",
+            fullwidth: "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ０１２３４５６７８９",
+            circled: "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ0123456789",
+            circled_neg: "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩0123456789",
+            squared: "a⃞b⃞c⃞d⃞e⃞f⃞g⃞h⃞i⃞j⃞k⃞l⃞m⃞n⃞o⃞p⃞q⃞r⃞s⃞t⃞u⃞v⃞w⃞x⃞y⃞z⃞A⃞B⃞C⃞D⃞E⃞F⃞G⃞H⃞I⃞J⃞K⃞L⃞M⃞N⃞O⃞P⃞Q⃞R⃞S⃞T⃞U⃞V⃞W⃞X⃞Y⃞Z⃞0⃞1⃞2⃞3⃞4⃞5⃞6⃞7⃞8⃞9⃞",
+            parenthesized: "⒜⒝⒞⒟⒠⒡⒢⒣⒤⒥⒦⒧⒨⒩⒪⒫⒬⒭⒮⒯⒰⒱⒲⒳⒒⒔𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙0123456789",
+            small_caps: "ᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇғɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ0123456789",
+            upside_down: "ɐqɔpǝɟƃɥıɾʞlɯuodbɹsʇnʌʍxʎz∀qƆpƎℲפHIſʞ˥WNOԀQɹS┴∩ΛMX⅄Z0123456789"
+        };
+
+        // Helper for simple mapping
+        function mapText(text, mapType) {
+            if (!charMaps[mapType]) return text;
+
+            let result = "";
+            const normal = charMaps.normal;
+            const target = charMaps[mapType];
+
+            // Convert target to array of code points (handles surrogate pairs like math bold)
+            const targetArray = Array.from(target);
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const index = normal.indexOf(char);
+
+                if (index !== -1 && index < targetArray.length) {
+                    result += targetArray[index];
+                } else {
+                    result += char;
+                }
+            }
+            return result;
+        }
+
+        // Combiner function for adding diacritics
+        function combineText(text, combiner) {
+            return text.split('').map(c => c + combiner).join('');
+        }
+
+        // Main Transform Function
+        function transformText(text, type) {
+            if (!text) return "";
+
+            switch (type) {
+                case 'math_bold': return mapText(text, 'math_bold');
+                case 'math_italic': return mapText(text, 'math_italic');
+                case 'math_bold_italic': return mapText(text, 'math_bold_italic');
+                case 'script': return mapText(text, 'script');
+                case 'bold_script': return mapText(text, 'bold_script');
+                case 'sans': return mapText(text, 'sans');
+                case 'sans_bold': return mapText(text, 'sans_bold');
+                case 'sans_italic': return mapText(text, 'sans_italic');
+                case 'monospace': return mapText(text, 'monospace');
+                case 'double_struck': return mapText(text, 'double_struck');
+                case 'gothic': return mapText(text, 'gothic');
+                case 'gothic_bold': return mapText(text, 'gothic_bold');
+                case 'fullwidth': return mapText(text, 'fullwidth');
+                case 'circled': return mapText(text, 'circled');
+                case 'circled_neg': return mapText(text, 'circled_neg');
+                case 'squared': return combineText(text, '\u20de'); // Combining Enclosing Square
+                case 'small_caps': return mapText(text, 'small_caps');
+                case 'upside_down': return mapText(text, 'upside_down').split('').reverse().join('');
+                case 'superscript':
+                    // Simple mapping for superscripts
+                    const superMap = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻', '=': '⁼', '(': '⁽', ')': '⁾', 'n': 'ⁿ' };
+                    return text.split('').map(c => superMap[c] || c).join('');
+                case 'subscript':
+                    const subMap = { '0': '₀', '1': '₁', '2': '₂', '3': '₃', '4': '₄', '5': '₅', '6': '₆', '7': '₇', '8': '₈', '9': '₉', '+': '₊', '-': '₋', '=': '₌', '(': '₍', ')': '₎' };
+                    return text.split('').map(c => subMap[c] || c).join('');
+
+                // Decorators
+                case 'underline': return combineText(text, '\u0332');
+                case 'double_underline': return combineText(text, '\u0333');
+                case 'strike': return combineText(text, '\u0336');
+                case 'double_strike': return combineText(text, '\u0337'); // Not standard but close
+                case 'overline': return combineText(text, '\u0305');
+                case 'tilde_strike': return combineText(text, '\u0334');
+                case 'slash_strike': return combineText(text, '\u0338');
+                case 'curly': return text.split('').map(c => '⸤' + c + '⸥').join(''); // Mock
+
+                case 'ring_above': return combineText(text, '\u030A');
+                case 'zigzag_top': return combineText(text, '\u035B');
+                case 'hook_above': return combineText(text, '\u0309');
+                case 'circumflex': return combineText(text, '\u0302');
+                case 'tilde_above': return combineText(text, '\u0303');
+                case 'breve': return combineText(text, '\u0306');
+                case 'double_accent': return combineText(text, '\u030B');
+                case 'equal_top': return combineText(text, '\u033F'); // Double macron/equal
+                case 'dot_top': return combineText(text, '\u0307');
+                case 'cross_top_bottom': return combineText(combineText(text, '\u033D'), '\u0353'); // X above and below mapping mock
+
+                // Aesthetic & Fanciful Softcase - Mappings 
+                case 'asian_fusion': return "㊊ " + text + " ㊊"; // Placeholder decoration
+                case 'alpha': return "α " + text + " α";
+                case 'bopomofo': return "ㄅ " + text + " ㄇ";
+                case 'cool_chars': return "❄ " + text + " ❄";
+
+                // Beautiful Sides
+                case 'u_relation': return "∪ " + text + " ∪";
+                case 'angler': return "⟨ " + text + " ⟩";
+                case 'tibetan': return "༒ " + text + " ༒";
+                case 'integral': return "∫ " + text + " ∫";
+                case 'arrows': return "» " + text + " «";
+                case 'moon': return "☾ " + text + " ☽";
+                case 'light_arc': return "⌒ " + text + " ⌒";
+
+                // Boxed Fonts
+                case 'pointing_seagull': return "⸢" + text + "⸣";
+                case 'tickin': return "✔ " + text;
+                case 'u_brackets': return "⸤" + text + "⸥";
+                case 'three_lines': return "≡ " + text + " ≡";
+                case 'triple_brackets': return "⦅" + text + "⦆";
+                case 'curly': return "{" + text + "}";
+                case 'arc': return "(" + text + ")";
+                case 'lenticular': return "【" + text + "】";
+                case 'white_corner': return "『" + text + "』";
+
+                // Joined cool symbols - Enhanced
+                case 'smash_product': return mapText("⨳ " + text + " ⨳", 'math_bold');
+                case 'switch': return mapText("⇄ " + text + " ⇄", 'monospace');
+                case 'triple_stars': return mapText("⁂ " + text + " ⁂", 'sans_bold');
+                case 'pointing_hand': return mapText("☞ " + text + " ☜", 'serif'); // Serif matches improved look
+                case 'gun_style': return "▄︻デ══━一 " + mapText(text, 'monospace');
+
+                // Left Right Fonts - Enhanced
+                case 'hundred_thousand': return mapText("⑆ " + text + " ⑆", 'sans_italic');
+                case 'down_right': return mapText("↘ " + text + " ↘", 'math_bold_italic');
+                case 'up_heavy': return mapText("↥ " + text + " ↥", 'gothic');
+                case 'heavy_light': return mapText("▍ " + text + " ▏", 'sans_bold');
+                case 'glitched': return text.split('').join('̶'); // Keep as is, unique enough
+                case 'shade': return mapText("░ " + text + " ░", 'block'); // Regular text is fine, maybe bold? Let's use math_bold
+                case 'corner': return mapText("└ " + text + " ┘", 'monospace');
+                case 'squiggle_rl': return mapText("∫ " + text + " ∫", 'math_italic');
+                case 'heavy_pointing': return mapText("☛ " + text + " ☚", 'gothic_bold');
+
+                // Short fancy Decoration - Enhanced with mappings
+                case 'radiance': return mapText("✧ " + text + " ✧", 'math_bold');
+                case 'quotation': return mapText("❝ " + text + " ❞", 'serif');
+                case 'star_brush': return mapText("★ " + text + " ★", 'gothic');
+                case 'whirl': return mapText("😵 " + text + " 😵", 'bubble'); // Plain text ok, maybe bold?
+                case 'royal': return mapText("♛ " + text + " ♛", 'gothic_bold');
+                case 'glamour': return mapText("✨ " + text + " ✨", 'script');
+                case 'starlight': return mapText("☆ " + text + " ☆", 'math_italic');
+                case 'spark': return mapText("⚡ " + text + " ⚡", 'sans_bold_italic');
+                case 'starry': return mapText("✪ " + text + " ✪", 'double_struck');
+
+                // Long fancy Decoration - Enhanced
+                case 'geometric': return mapText("◆ " + text + " ◆", 'monospace');
+                case 'flowers_decorated': return mapText("❀ " + text + " ❀", 'script');
+                case 'bars_decorated': return mapText("|| " + text + " ||", 'math_bold');
+                case 'starry_elegance': return mapText("★☆ " + text + " ☆★", 'bold_script');
+                case 'glowing': return mapText("⋆⁺₊⋆ " + text + " ⋆⁺₊⋆", 'sans_italic');
+                case 'dark_stars': return mapText("★ " + text + " ★", 'gothic_bold');
+                case 'good_night': return mapText("☾ " + text + " ☽", 'math_italic');
+                case 'flower_charms': return mapText("🌸 " + text + " 🌸", 'bold_script');
+                case 'decorated_bold_italic': return mapText("★ " + text + " ★", 'math_bold_italic');
+                case 'cool_double_struck': return mapText("✨ " + text + " ✨", 'double_struck');
+
+                // Fallbacks / Existing Placeholders
+                case 'ripple': return "≋ " + text + " ≋";
+                case 'cute': return "✿ " + text + " ✿";
+                case 'curve': return "〰 " + text + " 〰";
+                case 'asian_style': return "の " + text + " の";
+                case 'ethiopian': return "✥ " + text + " ✥";
+                case 'greek': return "α " + text + " ω"; // Placeholder for curious/greek
+
+                default: return text;
+            }
+        }
+
+        // Rendering
+        function render() {
+            outputArea.innerHTML = '';
+            navContainer.innerHTML = '';
+
+            fontData.forEach((cat, index) => {
+                // 1. Create Navigation Button
+                const navBtn = document.createElement('button');
+                navBtn.className = 'fg-nav-btn';
+                navBtn.textContent = cat.category;
+                navBtn.onclick = () => {
+                    const section = document.getElementById(`fg-cat-${index}`);
+                    if (section) {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                };
+                navContainer.appendChild(navBtn);
+
+                // 2. Create Section
+                const section = document.createElement('div');
+                section.className = 'fg-section';
+                section.id = `fg-cat-${index}`; // ID for scrolling
+
+                const title = document.createElement('h3');
+                title.className = 'fg-category-title';
+                title.textContent = cat.category;
+                section.appendChild(title);
+
+                const grid = document.createElement('div');
+                grid.className = 'fg-grid';
+
+                cat.styles.forEach(style => {
+                    const transformed = transformText(state.text, style.type);
+
+                    const card = document.createElement('div');
+                    card.className = 'fg-card';
+                    card.dataset.style = style.type;
+                    // card no longer acts as the primary button, the copy button does, 
+                    // but clicking the card can still trigger copy for convenience
+
+                    // Wrapper for text content (Name + Preview)
+                    const contentWrapper = document.createElement('div');
+                    contentWrapper.className = 'fg-content-wrapper';
+
+                    const name = document.createElement('div');
+                    name.className = 'fg-font-name';
+                    name.textContent = style.name;
+
+                    const preview = document.createElement('div');
+                    preview.className = 'fg-preview-text';
+                    preview.style.fontSize = `${state.fontSize}px`;
+                    preview.textContent = transformed;
+
+                    contentWrapper.appendChild(name);
+                    contentWrapper.appendChild(preview);
+
+                    // Copy Button (Always visible)
+                    const copyBtn = document.createElement('button');
+                    copyBtn.className = 'fg-copy-btn';
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.setAttribute('aria-label', `Copy ${style.name} text`);
+
+                    card.appendChild(contentWrapper);
+                    card.appendChild(copyBtn);
+
+                    // Robust Copy Function
+                    const copyToClipboard = (text) => {
+                        if (navigator.clipboard && window.isSecureContext) {
+                            return navigator.clipboard.writeText(text);
+                        } else {
+                            // Fallback for non-secure context (local file)
+                            return new Promise((resolve, reject) => {
+                                try {
+                                    const textArea = document.createElement("textarea");
+                                    textArea.value = text;
+                                    textArea.style.position = "fixed";
+                                    textArea.style.left = "-9999px";
+                                    document.body.appendChild(textArea);
+                                    textArea.focus();
+                                    textArea.select();
+                                    const successful = document.execCommand('copy');
+                                    document.body.removeChild(textArea);
+                                    if (successful) resolve();
+                                    else reject(new Error("execCommand copy failed"));
+                                } catch (err) {
+                                    reject(err);
+                                }
+                            });
+                        }
+                    };
+
+                    // Copy Handler
+                    const handleCopy = (e) => {
+                        // Prevent double firing if clicking button propagates to card
+                        e.stopPropagation();
+
+                        const currentText = transformText(state.text, style.type);
+
+                        copyToClipboard(currentText).then(() => {
+                            // Button Feedback
+                            const originalText = copyBtn.textContent;
+                            copyBtn.textContent = 'Copied';
+                            copyBtn.classList.add('copied'); // Add class for green style
+
+                            setTimeout(() => {
+                                copyBtn.textContent = originalText;
+                                copyBtn.classList.remove('copied');
+                            }, 1500);
+                        }).catch(err => {
+                            console.error('Copy failed:', err);
+                            // Optional: Show error feedback on button
+                            const originalText = copyBtn.textContent;
+                            copyBtn.textContent = 'Error';
+                            copyBtn.style.backgroundColor = 'red';
+                            setTimeout(() => {
+                                copyBtn.textContent = originalText;
+                                copyBtn.style.backgroundColor = '';
+                            }, 1500);
+                        });
+                    };
+
+                    // Attach event to button
+                    copyBtn.addEventListener('click', handleCopy);
+
+                    // Also attach to card for better UX (clicking anywhere copies)
+                    card.addEventListener('click', handleCopy);
+
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(grid);
+                outputArea.appendChild(section);
+            });
+        }
+
+        // Update just text content
+        function updateText() {
+            const cards = document.querySelectorAll('.fg-card');
+            cards.forEach(card => {
+                const type = card.dataset.style;
+                const preview = card.querySelector('.fg-preview-text');
+                // Ensure we use the state text which defaults to "Foontify" if input is empty
+                preview.textContent = transformText(state.text, type);
+            });
+        }
+
+
+
+        // Update font size
+        function updateSize() {
+            const previews = document.querySelectorAll('.fg-preview-text');
+            previews.forEach(p => p.style.fontSize = `${state.fontSize}px`);
+            sizeValue.textContent = `${state.fontSize}px`;
+        }
+
+
+
+        // Toast
+        function showToast() {
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // Event Listeners
+        textInput.addEventListener('input', (e) => {
+            state.text = e.target.value || "Foontify"; // Corrected Fallback
+            updateText();
+        });
+
+        sizeSlider.addEventListener('input', (e) => {
+            state.fontSize = e.target.value;
+            const previews = document.querySelectorAll('.fg-preview-text');
+            previews.forEach(p => p.style.fontSize = `${state.fontSize}px`);
+            sizeValue.textContent = `${state.fontSize}px`;
+        });
+
+
+
+        // Initial Render
+        render();
+
+        // Auto-Scroll Animation for Category Nav - Interval based for simple control with pause
+        function initAutoScroll() {
+            if (!navContainer) return;
+
+            let direction = 1;
+            let speed = 1; // 1px per tick
+            let isPaused = false;
+
+            const animate = () => {
+                if (isPaused) return;
+
+                navContainer.scrollLeft += speed * direction;
+
+                // Bounce at edges
+                if (navContainer.scrollLeft + navContainer.clientWidth >= navContainer.scrollWidth) {
+                    direction = -1; // Reverse
+                    isPaused = true; // Pause at end briefly
+                    setTimeout(() => { isPaused = false; }, 2000);
+                } else if (navContainer.scrollLeft <= 0 && direction === -1) {
+                    direction = 1; // Forward
+                    isPaused = true; // Pause at start
+                    setTimeout(() => { isPaused = false; }, 2000);
+                }
+
+                scrollAnimationId = requestAnimationFrame(animate);
+            };
+
+            let scrollAnimationId = requestAnimationFrame(animate);
+
+            // Interaction Logic
+            const stop = () => { isPaused = true; };
+            const start = () => { isPaused = false; };
+
+            // We want to permanently stop auto-scroll once user interacts to not fight them
+            const permStop = () => {
+                cancelAnimationFrame(scrollAnimationId);
+                isPaused = true;
+            };
+
+            navContainer.addEventListener('mouseenter', stop);
+            navContainer.addEventListener('mouseleave', start);
+            navContainer.addEventListener('touchstart', permStop, { passive: true }); // Touch usually means they want to scroll manually
+            navContainer.addEventListener('wheel', permStop, { passive: true });
+        }
+
+        // Start auto-scroll after a short delay
+        setTimeout(initAutoScroll, 1000);
+
+    })();
+</script>
+<!-- Font Generator Widget End -->
